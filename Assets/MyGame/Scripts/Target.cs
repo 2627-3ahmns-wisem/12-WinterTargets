@@ -1,20 +1,43 @@
 using UnityEngine;
-
-public class Target : MonoBehaviour
+using UnityEngine.EventSystems;
+ 
+public class Target : MonoBehaviour, IPointerClickHandler
 {
-    public GameManager gameManager;
-
+    private GameManager gameManager;
+ 
+    [Header("Punkte fuer diesen Zieltyp")]
+    public int pointValue = 10;
+    [Header("Audio")]
+    public AudioClip hitSound;
+ 
     private void Start()
     {
-        //create a reference to the GameManager script
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-        Destroy(gameObject, 2f);
-    }
 
-    private void OnMouseDown()
+       
+        
+    }
+ 
+ 
+    public void OnPointerClick(PointerEventData eventData)
     {
-        //call the IncrementScore() method from the GameManager Script
-        gameManager.IncrementScore();
+        if (gameManager != null)
+        {
+           
+            gameManager.IncrementScore(pointValue);
+            
+        }
+         if (hitSound != null)
+        {
+            AudioSource.PlayClipAtPoint(hitSound, Camera.main.transform.position);
+        }
+        
+
         Destroy(gameObject);
     }
+ 
+       
+       
+    
+ 
 }
